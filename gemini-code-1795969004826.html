@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design and Analysis of Algorithms Lab — C99 Programs</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for Code & Terminal */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+
+        /* Subtle fade/slide transitions */
+        .view-transition {
+            animation: fadeSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card hover elevation */
+        .exp-card {
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .exp-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Syntax Highlighting Colors */
+        .tok-kw { color: #c084fc; font-weight: 500; } /* Keywords */
+        .tok-type { color: #38bdf8; } /* Types */
+        .tok-prep { color: #f472b6; } /* Preprocessor */
+        .tok-str { color: #34d399; } /* Strings */
+        .tok-num { color: #fbbf24; } /* Numbers */
+        .tok-fn { color: #60a5fa; } /* Functions */
+        .tok-cmt { color: #64748b; font-style: italic; } /* Comments */
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Top Navigation / Status Bar -->
+    <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showGridView()">
+                <div class="w-9 h-9 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-mono font-bold text-sm shadow-inner">
+                    C99
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-100 leading-tight">
+                        DESIGN AND ANALYSIS OF ALGORITHMS LAB
+                    </h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">Interactive C99 Reference &amp; Execution Sandbox</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    16 Experiments • C99 Standard
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: START / INTRO GRID VIEW                           -->
+        <!-- ========================================================= -->
+        <section id="gridView" class="view-transition">
+            <!-- Hero & Filter Banner -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 mb-8 shadow-xl">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-mono mb-3">
+                        <span>gcc -std=c99 -O2 -lm</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">
+                        C99 Laboratory Programs
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Select any experiment below to inspect the complete C99 source code, review complexity bounds &amp; recurrence relations, download the <code class="text-indigo-300 font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded">.c</code> file, or test custom inputs directly in the live browser simulator.
+                    </p>
+                </div>
+
+                <!-- Search & Paradigm Filter Bar -->
+                <div class="mt-6 pt-6 border-t border-slate-800/80 flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+                    <!-- Search Input -->
+                    <div class="relative flex-1 max-w-md">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search by number, name, or paradigm..." 
+                            class="w-full pl-10 pr-9 py-2.5 bg-slate-950 border border-slate-700/80 rounded-xl text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                        >
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Paradigm Filter Pills -->
+                    <div id="paradigmFilters" class="flex flex-wrap gap-2">
+                        <button data-filter="All" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white border border-indigo-500 transition">All (16)</button>
+                        <button data-filter="Searching" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-slate-600 transition">Searching</button>
+                        <button data-filter="Sorting" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-slate-600 transition">Sorting</button>
+                        <button data-filter="Recursion" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-slate-600 transition">Recursion</button>
+                        <button data-filter="Divide & Conquer" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-slate-600 transition">Divide &amp; Conquer</button>
+                        <button data-filter="Greedy" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-slate-600 transition">Greedy</button>
+                        <button data-filter="Dynamic Programming" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-slate-600 transition">Dynamic Programming</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="experimentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Cards injected by JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-slate-900/40 border border-slate-800/80 rounded-2xl">
+                <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-base font-semibold text-slate-200">No matching experiments found</h3>
+                <p class="text-sm text-slate-400 mt-1">Try adjusting your search query or clearing the paradigm filter.</p>
+                <button onclick="clearSearch()" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition">
+                    Reset Filters
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: EXPERIMENT DETAIL VIEW                            -->
+        <!-- ========================================================= -->
+        <section id="detailView" class="hidden view-transition">
+            <!-- Top Navigation Bar for Detail View -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <button onclick="showGridView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 text-sm font-medium transition shadow-sm">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    Back to All Experiments
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <button id="prevExpBtn" onclick="navigateExperiment(-1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-slate-300 border border-slate-800 text-xs font-medium transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Previous
+                    </button>
+                    <span id="expCounterBadge" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-400">
+                        1 / 16
+                    </span>
+                    <button id="nextExpBtn" onclick="navigateExperiment(1)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none text-slate-300 border border-slate-800 text-xs font-medium transition">
+                        Next
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Experiment Metadata Header Card -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 mb-6 shadow-lg">
+                <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                            <span id="detailExpBadge" class="px-2.5 py-1 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-mono text-xs font-semibold">
+                                EXPERIMENT 1
+                            </span>
+                            <span id="detailParadigmBadge" class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium">
+                                Searching
+                            </span>
+                        </div>
+                        <h2 id="detailTitle" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                            Linear Search
+                        </h2>
+                        <p id="detailDescription" class="text-slate-400 text-sm mt-1.5 max-w-3xl">
+                            Sequential search algorithm that checks every element in the list until a match is found or the whole list has been searched.
+                        </p>
+                    </div>
+
+                    <!-- Recurrence Relation & Complexity Badges -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 xl:flex xl:flex-nowrap gap-3 shrink-0">
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 min-w-[165px]">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Recurrence Relation</div>
+                            <div id="detailRecurrence" class="font-mono text-sm font-semibold text-purple-400 mt-0.5">--</div>
+                        </div>
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 min-w-[130px]">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Time Complexity</div>
+                            <div id="detailTimeComplexity" class="font-mono text-sm font-semibold text-amber-400 mt-0.5">O(n)</div>
+                        </div>
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 min-w-[130px]">
+                            <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Space Complexity</div>
+                            <div id="detailSpaceComplexity" class="font-mono text-sm font-semibold text-sky-400 mt-0.5">O(1)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Workspace: Left = Code IDE, Right = Simulator & I/O Guide -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left Column: IDE C99 Code Viewer (7 cols on xl) -->
+                <div class="xl:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+                    <!-- IDE Window Top Bar -->
+                    <div class="bg-slate-950/90 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                            <span id="detailFilename" class="font-mono text-xs text-slate-300 bg-slate-900 px-2.5 py-1 rounded border border-slate-800">
+                                exp1_linear_search.c
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button id="copyCodeBtn" onclick="copyCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">
+                                <svg id="copyIcon" class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span id="copyBtnText">Copy Code</span>
+                            </button>
+                            <button onclick="downloadCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition shadow-sm">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Download .c
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Code Container with Line Numbers -->
+                    <div class="relative overflow-x-auto bg-[#0b101d] font-mono text-[13px] leading-6">
+                        <table class="w-full border-collapse">
+                            <tbody id="codeTableBody">
+                                <!-- Code lines rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Simulator & Input Format Guide (5 cols on xl) -->
+                <div class="xl:col-span-5 flex flex-col gap-6">
+                    
+                    <!-- Interactive Dry Run / Console Simulator -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                        <div class="bg-slate-950/90 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-200">Interactive C99 Simulator</h3>
+                            </div>
+                            <button onclick="resetSampleInput()" class="text-xs text-indigo-400 hover:text-indigo-300 font-medium transition">
+                                Reset Sample Input
+                            </button>
+                        </div>
+
+                        <div class="p-4 sm:p-5 space-y-4">
+                            <!-- Standard Input (stdin) Box -->
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="simStdin" class="text-xs font-medium text-slate-300">Standard Input (<code class="font-mono text-indigo-300">stdin</code>)</label>
+                                    <span id="inputFormatHint" class="text-[11px] text-slate-400 font-mono">n, array[n], key</span>
+                                </div>
+                                <textarea 
+                                    id="simStdin" 
+                                    rows="4" 
+                                    spellcheck="false"
+                                    class="w-full bg-slate-950 border border-slate-700/80 rounded-xl p-3 font-mono text-xs text-slate-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition leading-relaxed"
+                                ></textarea>
+                            </div>
+
+                            <!-- Run Button -->
+                            <button onclick="runSimulation()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-medium text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-950/50">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                Run &amp; Simulate Output
+                            </button>
+
+                            <!-- Standard Output (stdout) Console -->
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-medium text-slate-300">Console Output (<code class="font-mono text-emerald-400">stdout</code>)</span>
+                                    <span id="execStatusBadge" class="text-[11px] font-mono text-slate-500">Ready</span>
+                                </div>
+                                <pre id="simStdout" class="w-full min-h-[104px] bg-[#070b14] border border-slate-800 rounded-xl p-3.5 font-mono text-xs text-emerald-300 whitespace-pre-wrap overflow-x-auto leading-relaxed"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expected I/O Specification Card -->
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-3">
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Input / Output Specification
+                        </h4>
+                        <p id="ioSpecText" class="text-xs text-slate-400 leading-relaxed">
+                            Provide the number of elements n, followed by n space-separated integers, and finally the search key.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Sample Input</div>
+                                <pre id="specSampleIn" class="font-mono text-xs text-slate-300 whitespace-pre-wrap"></pre>
+                            </div>
+                            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Expected Output</div>
+                                <pre id="specSampleOut" class="font-mono text-xs text-emerald-400 whitespace-pre-wrap"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/70 py-5 mt-12 text-center text-xs text-slate-500">
+        Design and Analysis of Algorithms Lab • C99 Standard Reference &amp; Dry-Run Environment
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: DATA, RENDERER, HIGHLIGHTER & C SIMULATORS    -->
+    <!-- ========================================================= -->
+    <script>
+        // Complete dataset of all 16 experiments with EXACT C99 source code & Recurrence Relations
+        const experiments = [
+            {
+                id: "exp1",
+                number: "Experiment 1",
+                shortBadge: "EXP 01",
+                title: "Linear Search",
+                paradigm: "Searching",
+                recurrence: "--",
+                timeComplexity: "O(n)",
+                spaceComplexity: "O(1)",
+                filename: "exp1_linear_search.c",
+                description: "Sequentially inspects each element of an array until the target key is found or the end of the array is reached, tracking total element comparisons.",
+                inputHint: "n, n elements, key",
+                ioSpec: "First enter n (number of elements), followed by n integers, and then the target key to search. Outputs 1-based Position (-1 if absent) and total Comparisons.",
+                sampleInput: "5\n14 27 8 42 19\n8",
+                code: `#include <stdio.h>
+
+int linearSearch(int a[], int n, int key, int *cmp) {
+    for (int i = 0; i < n; i++) {
+        (*cmp)++;
+        if (a[i] == key)
+            return i;
+    }
+    return -1;
+}
+
+int main(void) {
+    int n, a[100], key, cmp = 0;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    scanf("%d", &key);
+
+    int pos = linearSearch(a, n, key, &cmp);
+    if (pos == -1) printf("Position = -1\\n");
+    else printf("Position = %d\\n", pos + 1);
+    printf("Comparisons = %d\\n", cmp);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 0 || n > 100) return "Invalid input: n must be between 0 and 100.";
+                    const a = [];
+                    for (let i = 0; i < n; i++) a.push(parseInt(tokens[idx++], 10));
+                    const key = parseInt(tokens[idx++], 10);
+                    if (a.some(isNaN) || isNaN(key)) return "Error: Insufficient or non-integer inputs provided.";
+
+                    let cmp = 0, pos = -1;
+                    for (let i = 0; i < n; i++) {
+                        cmp++;
+                        if (a[i] === key) { pos = i; break; }
+                    }
+                    let out = (pos === -1) ? "Position = -1\n" : `Position = ${pos + 1}\n`;
+                    out += `Comparisons = ${cmp}\n`;
+                    return out;
+                }
+            },
+            {
+                id: "exp2",
+                number: "Experiment 2",
+                shortBadge: "EXP 02",
+                title: "Binary Search",
+                paradigm: "Searching",
+                recurrence: "T(n) = T(n/2) + O(1)",
+                timeComplexity: "O(log n)",
+                spaceComplexity: "O(1)",
+                filename: "exp2_binary_search.c",
+                description: "Repeatedly halves the search interval on a sorted array to locate the target key in logarithmic time.",
+                inputHint: "n, n sorted elements, key",
+                ioSpec: "Enter n, followed by n sorted integers in ascending order, and the target key. Outputs 1-based Position (-1 if absent) and total Comparisons.",
+                sampleInput: "6\n10 20 30 40 50 60\n40",
+                code: `#include <stdio.h>
+
+int binarySearch(int a[], int n, int key, int *cmp) {
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        (*cmp)++;
+        if (a[mid] == key) return mid;
+        if (a[mid] < key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+
+int main(void) {
+    int n, a[100], key, cmp = 0;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    scanf("%d", &key);
+
+    int pos = binarySearch(a, n, key, &cmp);
+    if (pos == -1) printf("Position = -1\\n");
+    else printf("Position = %d\\n", pos + 1);
+    printf("Comparisons = %d\\n", cmp);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 0 || n > 100) return "Invalid input: n must be between 0 and 100.";
+                    const a = [];
+                    for (let i = 0; i < n; i++) a.push(parseInt(tokens[idx++], 10));
+                    const key = parseInt(tokens[idx++], 10);
+                    if (a.some(isNaN) || isNaN(key)) return "Error: Insufficient or non-integer inputs provided.";
+
+                    let lo = 0, hi = n - 1, cmp = 0, pos = -1;
+                    while (lo <= hi) {
+                        const mid = lo + Math.floor((hi - lo) / 2);
+                        cmp++;
+                        if (a[mid] === key) { pos = mid; break; }
+                        if (a[mid] < key) lo = mid + 1;
+                        else hi = mid - 1;
+                    }
+                    let out = (pos === -1) ? "Position = -1\n" : `Position = ${pos + 1}\n`;
+                    out += `Comparisons = ${cmp}\n`;
+                    return out;
+                }
+            },
+            {
+                id: "exp3",
+                number: "Experiment 3",
+                shortBadge: "EXP 03",
+                title: "Bubble Sort",
+                paradigm: "Sorting",
+                recurrence: "--",
+                timeComplexity: "O(n²)",
+                spaceComplexity: "O(1)",
+                filename: "exp3_bubble_sort.c",
+                description: "Optimized bubble sort with early-exit flag that repeatedly swaps adjacent out-of-order elements and counts comparisons and swaps.",
+                inputHint: "n, n elements",
+                ioSpec: "Enter n followed by n space-separated integers. Outputs the sorted array, total comparisons, and total swaps performed.",
+                sampleInput: "5\n64 34 25 12 22",
+                code: `#include <stdio.h>
+
+void bubbleSort(int a[], int n, int *cmp, int *swaps) {
+    for (int i = 0; i < n - 1; i++) {
+        int changed = 0;
+        for (int j = 0; j < n - i - 1; j++) {
+            (*cmp)++;
+            if (a[j] > a[j + 1]) {
+                int t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+                (*swaps)++;
+                changed = 1;
+            }
+        }
+        if (!changed) break;
+    }
+}
+
+int main(void) {
+    int n, a[100], cmp = 0, swaps = 0;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+
+    bubbleSort(a, n, &cmp, &swaps);
+    printf("Sorted array =");
+    for (int i = 0; i < n; i++) printf(" %d", a[i]);
+    printf("\\nComparisons = %d\\nSwaps = %d\\n", cmp, swaps);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 0 || n > 100) return "Invalid input: n must be between 0 and 100.";
+                    const a = [];
+                    for (let i = 0; i < n; i++) a.push(parseInt(tokens[idx++], 10));
+                    if (a.some(isNaN)) return "Error: Insufficient or non-integer inputs provided.";
+
+                    let cmp = 0, swaps = 0;
+                    for (let i = 0; i < n - 1; i++) {
+                        let changed = 0;
+                        for (let j = 0; j < n - i - 1; j++) {
+                            cmp++;
+                            if (a[j] > a[j + 1]) {
+                                const t = a[j];
+                                a[j] = a[j + 1];
+                                a[j + 1] = t;
+                                swaps++;
+                                changed = 1;
+                            }
+                        }
+                        if (!changed) break;
+                    }
+                    return `Sorted array =${a.length ? ' ' + a.join(' ') : ''}\nComparisons = ${cmp}\nSwaps = ${swaps}\n`;
+                }
+            },
+            {
+                id: "exp4",
+                number: "Experiment 4",
+                shortBadge: "EXP 04",
+                title: "Insertion Sort",
+                paradigm: "Sorting",
+                recurrence: "--",
+                timeComplexity: "O(n²)",
+                spaceComplexity: "O(1)",
+                filename: "exp4_insertion_sort.c",
+                description: "Builds the final sorted array one item at a time by shifting larger elements rightward and inserting each key into its proper position.",
+                inputHint: "n, n elements",
+                ioSpec: "Enter n followed by n integers. Outputs the sorted array along with exact comparison and element shift counts.",
+                sampleInput: "5\n12 11 13 5 6",
+                code: `#include <stdio.h>
+
+void insertionSort(int a[], int n, int *cmp, int *shifts) {
+    for (int i = 1; i < n; i++) {
+        int key = a[i], j = i - 1;
+        while (j >= 0) {
+            (*cmp)++;
+            if (a[j] <= key) break;
+            a[j + 1] = a[j];
+            (*shifts)++;
+            j--;
+        }
+        a[j + 1] = key;
+    }
+}
+
+int main(void) {
+    int n, a[100], cmp = 0, shifts = 0;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+
+    insertionSort(a, n, &cmp, &shifts);
+    printf("Sorted array =");
+    for (int i = 0; i < n; i++) printf(" %d", a[i]);
+    printf("\\nComparisons = %d\\nShifts = %d\\n", cmp, shifts);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 0 || n > 100) return "Invalid input: n must be between 0 and 100.";
+                    const a = [];
+                    for (let i = 0; i < n; i++) a.push(parseInt(tokens[idx++], 10));
+                    if (a.some(isNaN)) return "Error: Insufficient or non-integer inputs provided.";
+
+                    let cmp = 0, shifts = 0;
+                    for (let i = 1; i < n; i++) {
+                        const key = a[i];
+                        let j = i - 1;
+                        while (j >= 0) {
+                            cmp++;
+                            if (a[j] <= key) break;
+                            a[j + 1] = a[j];
+                            shifts++;
+                            j--;
+                        }
+                        a[j + 1] = key;
+                    }
+                    return `Sorted array =${a.length ? ' ' + a.join(' ') : ''}\nComparisons = ${cmp}\nShifts = ${shifts}\n`;
+                }
+            },
+            {
+                id: "exp5",
+                number: "Experiment 5",
+                shortBadge: "EXP 05",
+                title: "Recursive Factorial",
+                paradigm: "Recursion",
+                recurrence: "T(n) = T(n-1) + O(1)",
+                timeComplexity: "O(n)",
+                spaceComplexity: "O(n)",
+                filename: "exp5_recursive_factorial.c",
+                description: "Computes n! recursively using 64-bit integers while instrumenting total function calls and maximum call stack depth.",
+                inputHint: "n (0 to 20)",
+                ioSpec: "Enter a single integer n between 0 and 20. Outputs Factorial value, total recursive Calls, and maximum recursion Depth.",
+                sampleInput: "6",
+                code: `#include <stdio.h>
+
+long long factorial(int n, int *calls, int *depth, int level) {
+    (*calls)++;
+    if (level > *depth) *depth = level;
+    if (n == 0) return 1;
+    return n * factorial(n - 1, calls, depth, level + 1);
+}
+
+int main(void) {
+    int n, calls = 0, depth = 0;
+    scanf("%d", &n);
+    if (n < 0 || n > 20) {
+        printf("Input must be between 0 and 20\\n");
+        return 0;
+    }
+    printf("Factorial = %lld\\n", factorial(n, &calls, &depth, 1));
+    printf("Calls = %d\\nDepth = %d\\n", calls, depth);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    const n = parseInt(tokens[0], 10);
+                    if (isNaN(n)) return "Error: Please enter an integer.";
+                    if (n < 0 || n > 20) return "Input must be between 0 and 20\n";
+
+                    let calls = 0, depth = 0;
+                    function fact(k, level) {
+                        calls++;
+                        if (level > depth) depth = level;
+                        if (k === 0) return 1n;
+                        return BigInt(k) * fact(k - 1, level + 1);
+                    }
+                    const res = fact(n, 1);
+                    return `Factorial = ${res.toString()}\nCalls = ${calls}\nDepth = ${depth}\n`;
+                }
+            },
+            {
+                id: "exp6",
+                number: "Experiment 6",
+                shortBadge: "EXP 06",
+                title: "Recursive Fibonacci",
+                paradigm: "Recursion",
+                recurrence: "T(n) = T(n-1) + T(n-2) + O(1)",
+                timeComplexity: "O(2ⁿ)",
+                spaceComplexity: "O(n)",
+                filename: "exp6_recursive_fibonacci.c",
+                description: "Computes the nth Fibonacci number via naive binary recursion, measuring total recursive invocations and base-case leaf nodes.",
+                inputHint: "n (1 to 40)",
+                ioSpec: "Enter an integer n between 1 and 40 (values above 32 may take a moment due to exponential calls). Outputs Fibonacci(n), Calls, and Leaves.",
+                sampleInput: "7",
+                code: `#include <stdio.h>
+
+long long fibonacci(int n, int *calls, int *leaves) {
+    (*calls)++;
+    if (n <= 1) {
+        (*leaves)++;
+        return n;
+    }
+    return fibonacci(n - 1, calls, leaves) +
+           fibonacci(n - 2, calls, leaves);
+}
+
+int main(void) {
+    int n, calls = 0, leaves = 0;
+    scanf("%d", &n);
+    if (n < 1 || n > 40) {
+        printf("Input must be between 1 and 40\\n");
+        return 0;
+    }
+    printf("Fibonacci = %lld\\n", fibonacci(n, &calls, &leaves));
+    printf("Calls = %d\\nLeaves = %d\\n", calls, leaves);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    const n = parseInt(tokens[0], 10);
+                    if (isNaN(n)) return "Error: Please enter an integer.";
+                    if (n < 1 || n > 40) return "Input must be between 1 and 40\n";
+                    if (n > 35) return "Note: n > 35 triggers >29 million recursive calls. Try n <= 35 in browser simulator.";
+
+                    let calls = 0, leaves = 0;
+                    function fib(k) {
+                        calls++;
+                        if (k <= 1) {
+                            leaves++;
+                            return k;
+                        }
+                        return fib(k - 1) + fib(k - 2);
+                    }
+                    const res = fib(n);
+                    return `Fibonacci = ${res}\nCalls = ${calls}\nLeaves = ${leaves}\n`;
+                }
+            },
+            {
+                id: "exp7",
+                number: "Experiment 7",
+                shortBadge: "EXP 07",
+                title: "Merge Sort",
+                paradigm: "Divide & Conquer",
+                recurrence: "T(n) = 2T(n/2) + O(n)",
+                timeComplexity: "O(n log n)",
+                spaceComplexity: "O(n)",
+                filename: "exp7_merge_sort.c",
+                description: "Recursively divides the array into two halves, sorts each subarray, and merges them back in guaranteed O(n log n) time.",
+                inputHint: "n, n elements",
+                ioSpec: "Enter n (up to 200) followed by n integers. Outputs the sorted array.",
+                sampleInput: "6\n38 27 43 3 9 82",
+                code: `#include <stdio.h>
+
+void merge(int a[], int lo, int mid, int hi) {
+    int temp[200], i = lo, j = mid + 1, k = 0;
+    while (i <= mid && j <= hi)
+        temp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];
+    while (i <= mid) temp[k++] = a[i++];
+    while (j <= hi) temp[k++] = a[j++];
+    for (i = lo, k = 0; i <= hi; i++, k++) a[i] = temp[k];
+}
+
+void mergeSort(int a[], int lo, int hi) {
+    if (lo >= hi) return;
+    int mid = lo + (hi - lo) / 2;
+    mergeSort(a, lo, mid);
+    mergeSort(a, mid + 1, hi);
+    merge(a, lo, mid, hi);
+}
+
+int main(void) {
+    int n, a[200];
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    mergeSort(a, 0, n - 1);
+    printf("Sorted array =");
+    for (int i = 0; i < n; i++) printf(" %d", a[i]);
+    printf("\\n");
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 0 || n > 200) return "Invalid input: n must be between 0 and 200.";
+                    const a = [];
+                    for (let i = 0; i < n; i++) a.push(parseInt(tokens[idx++], 10));
+                    if (a.some(isNaN)) return "Error: Insufficient or non-integer inputs provided.";
+
+                    function merge(arr, lo, mid, hi) {
+                        const temp = [];
+                        let i = lo, j = mid + 1;
+                        while (i <= mid && j <= hi)
+                            temp.push(arr[i] <= arr[j] ? arr[i++] : arr[j++]);
+                        while (i <= mid) temp.push(arr[i++]);
+                        while (j <= hi) temp.push(arr[j++]);
+                        for (let p = lo, k = 0; p <= hi; p++, k++) arr[p] = temp[k];
+                    }
+                    function mergeSort(arr, lo, hi) {
+                        if (lo >= hi) return;
+                        const mid = lo + Math.floor((hi - lo) / 2);
+                        mergeSort(arr, lo, mid);
+                        mergeSort(arr, mid + 1, hi);
+                        merge(arr, lo, mid, hi);
+                    }
+                    if (n > 0) mergeSort(a, 0, n - 1);
+                    return `Sorted array =${a.length ? ' ' + a.join(' ') : ''}\n`;
+                }
+            },
+            {
+                id: "exp8",
+                number: "Experiment 8",
+                shortBadge: "EXP 08",
+                title: "Quick Sort",
+                paradigm: "Divide & Conquer",
+                recurrence: "T(n) = 2T(n/2) + O(n)",
+                timeComplexity: "O(n log n)",
+                spaceComplexity: "O(log n)",
+                filename: "exp8_quick_sort.c",
+                description: "In-place divide-and-conquer sort using Lomuto partitioning around the last element as pivot (worst-case recurrence T(n) = T(n-1) + O(n)).",
+                inputHint: "n, n elements",
+                ioSpec: "Enter n (up to 200) followed by n integers. Outputs the sorted array.",
+                sampleInput: "6\n10 7 8 9 1 5",
+                code: `#include <stdio.h>
+
+int partition(int a[], int lo, int hi) {
+    int pivot = a[hi], i = lo - 1;
+    for (int j = lo; j < hi; j++) {
+        if (a[j] <= pivot) {
+            i++;
+            int t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+    }
+    int t = a[i + 1]; a[i + 1] = a[hi]; a[hi] = t;
+    return i + 1;
+}
+
+void quickSort(int a[], int lo, int hi) {
+    if (lo >= hi) return;
+    int p = partition(a, lo, hi);
+    quickSort(a, lo, p - 1);
+    quickSort(a, p + 1, hi);
+}
+
+int main(void) {
+    int n, a[200];
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    quickSort(a, 0, n - 1);
+    printf("Sorted array =");
+    for (int i = 0; i < n; i++) printf(" %d", a[i]);
+    printf("\\n");
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 0 || n > 200) return "Invalid input: n must be between 0 and 200.";
+                    const a = [];
+                    for (let i = 0; i < n; i++) a.push(parseInt(tokens[idx++], 10));
+                    if (a.some(isNaN)) return "Error: Insufficient or non-integer inputs provided.";
+
+                    function partition(arr, lo, hi) {
+                        const pivot = arr[hi];
+                        let i = lo - 1;
+                        for (let j = lo; j < hi; j++) {
+                            if (arr[j] <= pivot) {
+                                i++;
+                                [arr[i], arr[j]] = [arr[j], arr[i]];
+                            }
+                        }
+                        [arr[i + 1], arr[hi]] = [arr[hi], arr[i + 1]];
+                        return i + 1;
+                    }
+                    function quickSort(arr, lo, hi) {
+                        if (lo >= hi) return;
+                        const p = partition(arr, lo, hi);
+                        quickSort(arr, lo, p - 1);
+                        quickSort(arr, p + 1, hi);
+                    }
+                    if (n > 0) quickSort(a, 0, n - 1);
+                    return `Sorted array =${a.length ? ' ' + a.join(' ') : ''}\n`;
+                }
+            },
+            {
+                id: "exp9",
+                number: "Experiment 9",
+                shortBadge: "EXP 09",
+                title: "Max-Min using Divide and Conquer",
+                paradigm: "Divide & Conquer",
+                recurrence: "T(n) = 2T(n/2) + 2",
+                timeComplexity: "O(n)",
+                spaceComplexity: "O(log n)",
+                filename: "exp9_max_min_dc.c",
+                description: "Finds both the maximum and minimum elements simultaneously by recursively splitting the array into halves using ~3n/2 - 2 comparisons.",
+                inputHint: "n, n elements",
+                ioSpec: "Enter n (> 0) followed by n integers. Outputs Maximum and Minimum values.",
+                sampleInput: "7\n22 13 -5 89 41 0 17",
+                code: `#include <stdio.h>
+
+typedef struct {
+    int max;
+    int min;
+} Pair;
+
+Pair maxMin(int a[], int lo, int hi) {
+    Pair r, x, y;
+    if (lo == hi) {
+        r.max = r.min = a[lo];
+        return r;
+    }
+    if (hi == lo + 1) {
+        r.max = (a[lo] > a[hi]) ? a[lo] : a[hi];
+        r.min = (a[lo] < a[hi]) ? a[lo] : a[hi];
+        return r;
+    }
+    int mid = lo + (hi - lo) / 2;
+    x = maxMin(a, lo, mid);
+    y = maxMin(a, mid + 1, hi);
+    r.max = (x.max > y.max) ? x.max : y.max;
+    r.min = (x.min < y.min) ? x.min : y.min;
+    return r;
+}
+
+int main(void) {
+    int n, a[200];
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    if (n <= 0) return 0;
+    Pair r = maxMin(a, 0, n - 1);
+    printf("Maximum = %d\\nMinimum = %d\\n", r.max, r.min);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n <= 0 || n > 200) return "Invalid input: n must be between 1 and 200.";
+                    const a = [];
+                    for (let i = 0; i < n; i++) a.push(parseInt(tokens[idx++], 10));
+                    if (a.some(isNaN)) return "Error: Insufficient or non-integer inputs provided.";
+
+                    function maxMin(arr, lo, hi) {
+                        if (lo === hi) return { max: arr[lo], min: arr[lo] };
+                        if (hi === lo + 1) {
+                            return {
+                                max: arr[lo] > arr[hi] ? arr[lo] : arr[hi],
+                                min: arr[lo] < arr[hi] ? arr[lo] : arr[hi]
+                            };
+                        }
+                        const mid = lo + Math.floor((hi - lo) / 2);
+                        const x = maxMin(arr, lo, mid);
+                        const y = maxMin(arr, mid + 1, hi);
+                        return {
+                            max: x.max > y.max ? x.max : y.max,
+                            min: x.min < y.min ? x.min : y.min
+                        };
+                    }
+                    const r = maxMin(a, 0, n - 1);
+                    return `Maximum = ${r.max}\nMinimum = ${r.min}\n`;
+                }
+            },
+            {
+                id: "exp10a",
+                number: "Experiment 10A",
+                shortBadge: "EXP 10A",
+                title: "Convex Hull using Divide and Conquer",
+                paradigm: "Divide & Conquer",
+                recurrence: "T(n) = 2T(n/2) + O(n log n)",
+                timeComplexity: "O(n log n)",
+                spaceComplexity: "O(n)",
+                filename: "exp10a_convex_hull_dc.c",
+                description: "Computes the counter-clockwise convex hull vertices of a 2D point set by recursively dividing sorted points and merging sub-hulls via monotone chain.",
+                inputHint: "n, followed by n (x y) pairs",
+                ioSpec: "Enter n (1 to 200), followed by n pairs of integer coordinates x y. Outputs the vertices of the Convex Hull in counter-clockwise order.",
+                sampleInput: "6\n0 0\n4 0\n4 4\n0 4\n2 2\n1 3",
+                code: `#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { int x, y; } Point;
+Point p[200];
+
+int cmpPoint(const void *a, const void *b) {
+    const Point *u = a, *v = b;
+    if (u->x != v->x) return (u->x > v->x) - (u->x < v->x);
+    return (u->y > v->y) - (u->y < v->y);
+}
+
+long long cross(Point a, Point b, Point c) {
+    return (long long)(b.x - a.x) * (c.y - a.y) -
+           (long long)(b.y - a.y) * (c.x - a.x);
+}
+
+int hull(Point *a, int n, Point *h) {
+    if (n <= 1) { if (n == 1) h[0] = a[0]; return n; }
+    int k = 0;
+    for (int i = 0; i < n; i++) {
+        while (k >= 2 && cross(h[k-2], h[k-1], a[i]) <= 0) k--;
+        h[k++] = a[i];
+    }
+    int lower = k;
+    for (int i = n - 2; i >= 0; i--) {
+        while (k > lower && cross(h[k-2], h[k-1], a[i]) <= 0) k--;
+        h[k++] = a[i];
+    }
+    if (k > 1) k--;
+    return k;
+}
+
+int divideHull(int lo, int hi, Point *out) {
+    if (lo == hi) { out[0] = p[lo]; return 1; }
+    int mid = lo + (hi - lo) / 2;
+    Point left[400], right[400], merged[800];
+    int nl = divideHull(lo, mid, left);
+    int nr = divideHull(mid + 1, hi, right);
+    for (int i = 0; i < nl; i++) merged[i] = left[i];
+    for (int i = 0; i < nr; i++) merged[nl + i] = right[i];
+    qsort(merged, (size_t)(nl + nr), sizeof(Point), cmpPoint);
+    int m = 0;
+    for (int i = 0; i < nl + nr; i++)
+        if (i == 0 || cmpPoint(&merged[i], &merged[i-1]) != 0)
+            merged[m++] = merged[i];
+    return hull(merged, m, out);
+}
+
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    if (n < 1 || n > 200) return 0;
+    for (int i = 0; i < n; i++) scanf("%d%d", &p[i].x, &p[i].y);
+    qsort(p, (size_t)n, sizeof(Point), cmpPoint);
+    Point h[400];
+    int k = divideHull(0, n - 1, h);
+    printf("Convex Hull =");
+    for (int i = 0; i < k; i++) printf(" (%d,%d)", h[i].x, h[i].y);
+    printf("\\n");
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 1 || n > 200) return "Invalid input: n must be between 1 and 200.";
+                    const pts = [];
+                    for (let i = 0; i < n; i++) {
+                        const x = parseInt(tokens[idx++], 10);
+                        const y = parseInt(tokens[idx++], 10);
+                        if (isNaN(x) || isNaN(y)) return "Error: Insufficient point coordinates.";
+                        pts.push({ x, y });
+                    }
+                    const cmpPoint = (u, v) => (u.x !== v.x ? u.x - v.x : u.y - v.y);
+                    const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+
+                    pts.sort(cmpPoint);
+                    function hull(a) {
+                        if (a.length <= 1) return a.slice();
+                        const h = [];
+                        for (let i = 0; i < a.length; i++) {
+                            while (h.length >= 2 && cross(h[h.length - 2], h[h.length - 1], a[i]) <= 0) h.pop();
+                            h.push(a[i]);
+                        }
+                        const lower = h.length;
+                        for (let i = a.length - 2; i >= 0; i--) {
+                            while (h.length > lower && cross(h[h.length - 2], h[h.length - 1], a[i]) <= 0) h.pop();
+                            h.push(a[i]);
+                        }
+                        if (h.length > 1) h.pop();
+                        return h;
+                    }
+                    function divideHull(lo, hi) {
+                        if (lo === hi) return [pts[lo]];
+                        const mid = lo + Math.floor((hi - lo) / 2);
+                        const merged = [...divideHull(lo, mid), ...divideHull(mid + 1, hi)];
+                        merged.sort(cmpPoint);
+                        const uniq = [];
+                        for (let i = 0; i < merged.length; i++) {
+                            if (i === 0 || cmpPoint(merged[i], merged[i - 1]) !== 0) uniq.push(merged[i]);
+                        }
+                        return hull(uniq);
+                    }
+                    const res = divideHull(0, n - 1);
+                    return `Convex Hull =${res.map(pt => ` (${pt.x},${pt.y})`).join('')}\n`;
+                }
+            },
+            {
+                id: "exp10b",
+                number: "Experiment 10B",
+                shortBadge: "EXP 10B",
+                title: "Convex Hull using Graham Scan",
+                paradigm: "Divide & Conquer",
+                recurrence: "--",
+                timeComplexity: "O(n log n)",
+                spaceComplexity: "O(n)",
+                filename: "exp10b_convex_hull_graham.c",
+                description: "Selects the lowest-leftmost pivot point, sorts remaining points by polar angle, and maintains a counter-clockwise stack of hull vertices.",
+                inputHint: "n, followed by n (x y) pairs",
+                ioSpec: "Enter n (1 to 200), followed by n pairs of integer coordinates x y. Outputs the Convex Hull vertices starting from the bottom-most pivot.",
+                sampleInput: "6\n0 0\n4 0\n4 4\n0 4\n2 2\n1 3",
+                code: `#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { int x, y; } Point;
+Point p[200];
+Point pivot;
+
+long long cross(Point a, Point b, Point c) {
+    return (long long)(b.x-a.x)*(c.y-a.y) -
+           (long long)(b.y-a.y)*(c.x-a.x);
+}
+
+int dist2(Point a, Point b) {
+    int x = a.x-b.x, y = a.y-b.y;
+    return x*x + y*y;
+}
+
+int polarCompare(const void *a, const void *b) {
+    Point u = *(const Point *)a, v = *(const Point *)b;
+    long long c = cross(pivot, u, v);
+    if (c != 0) return (c > 0) ? -1 : 1;
+    return (dist2(pivot, u) > dist2(pivot, v)) -
+           (dist2(pivot, u) < dist2(pivot, v));
+}
+
+int main(void) {
+    int n;
+    scanf("%d", &n);
+    if (n < 1 || n > 200) return 0;
+    for (int i = 0; i < n; i++) scanf("%d%d", &p[i].x, &p[i].y);
+
+    int at = 0;
+    for (int i = 1; i < n; i++)
+        if (p[i].y < p[at].y ||
+            (p[i].y == p[at].y && p[i].x < p[at].x)) at = i;
+    Point t = p[0]; p[0] = p[at]; p[at] = t;
+    pivot = p[0];
+    qsort(p + 1, (size_t)(n - 1), sizeof(Point), polarCompare);
+
+    Point s[400];
+    int k = 0;
+    for (int i = 0; i < n; i++) {
+        while (k >= 2 && cross(s[k-2], s[k-1], p[i]) <= 0) k--;
+        s[k++] = p[i];
+    }
+    printf("Convex Hull =");
+    for (int i = 0; i < k; i++) printf(" (%d,%d)", s[i].x, s[i].y);
+    printf("\\n");
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 1 || n > 200) return "Invalid input: n must be between 1 and 200.";
+                    const pts = [];
+                    for (let i = 0; i < n; i++) {
+                        const x = parseInt(tokens[idx++], 10);
+                        const y = parseInt(tokens[idx++], 10);
+                        if (isNaN(x) || isNaN(y)) return "Error: Insufficient point coordinates.";
+                        pts.push({ x, y });
+                    }
+                    const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+                    const dist2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+
+                    let at = 0;
+                    for (let i = 1; i < n; i++) {
+                        if (pts[i].y < pts[at].y || (pts[i].y === pts[at].y && pts[i].x < pts[at].x)) at = i;
+                    }
+                    [pts[0], pts[at]] = [pts[at], pts[0]];
+                    const pivot = pts[0];
+                    const rest = pts.slice(1).sort((u, v) => {
+                        const c = cross(pivot, u, v);
+                        if (c !== 0) return c > 0 ? -1 : 1;
+                        return dist2(pivot, u) - dist2(pivot, v);
+                    });
+                    const sorted = [pivot, ...rest];
+                    const s = [];
+                    for (let i = 0; i < n; i++) {
+                        while (s.length >= 2 && cross(s[s.length - 2], s[s.length - 1], sorted[i]) <= 0) s.pop();
+                        s.push(sorted[i]);
+                    }
+                    return `Convex Hull =${s.map(pt => ` (${pt.x},${pt.y})`).join('')}\n`;
+                }
+            },
+            {
+                id: "exp11",
+                number: "Experiment 11",
+                shortBadge: "EXP 11",
+                title: "Karatsuba Multiplication",
+                paradigm: "Divide & Conquer",
+                recurrence: "T(n) = 3T(n/2) + O(n)",
+                timeComplexity: "O(n^1.585)",
+                spaceComplexity: "O(log n)",
+                filename: "exp11_karatsuba.c",
+                description: "Fast integer multiplication reducing four sub-multiplications of half-sized numbers down to three recursive calls.",
+                inputHint: "x y (two non-negative integers)",
+                ioSpec: "Enter two non-negative integers x and y (fitting within 64-bit product range). Outputs their exact Product.",
+                sampleInput: "12345 6789",
+                code: `#include <stdio.h>
+
+long long power10(int n) {
+    long long p = 1;
+    while (n-- > 0) p *= 10;
+    return p;
+}
+
+int digits(long long n) {
+    int d = 0;
+    do { d++; n /= 10; } while (n > 0);
+    return d;
+}
+
+long long karatsuba(long long x, long long y) {
+    if (x < 10 || y < 10) return x * y;
+    int n = digits(x) > digits(y) ? digits(x) : digits(y);
+    int m = n / 2;
+    long long base = power10(m);
+    long long a = x / base, b = x % base;
+    long long c = y / base, d = y % base;
+    long long z0 = karatsuba(b, d);
+    long long z2 = karatsuba(a, c);
+    long long z1 = karatsuba(a + b, c + d) - z2 - z0;
+    return z2 * base * base + z1 * base + z0;
+}
+
+int main(void) {
+    long long x, y;
+    scanf("%lld%lld", &x, &y);
+    if (x < 0 || y < 0) return 0;
+    printf("Product = %lld\\n", karatsuba(x, y));
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    if (tokens.length < 2) return "Error: Enter two non-negative integers x and y.";
+                    let x, y;
+                    try {
+                        x = BigInt(tokens[0]);
+                        y = BigInt(tokens[1]);
+                    } catch {
+                        return "Error: Invalid integer format.";
+                    }
+                    if (x < 0n || y < 0n) return "Inputs must be non-negative.";
+
+                    const power10 = (n) => 10n ** BigInt(n);
+                    const digits = (num) => num.toString().length;
+
+                    function karatsuba(u, v) {
+                        if (u < 10n || v < 10n) return u * v;
+                        const n = Math.max(digits(u), digits(v));
+                        const m = Math.floor(n / 2);
+                        const base = power10(m);
+                        const a = u / base, b = u % base;
+                        const c = v / base, d = v % base;
+                        const z0 = karatsuba(b, d);
+                        const z2 = karatsuba(a, c);
+                        const z1 = karatsuba(a + b, c + d) - z2 - z0;
+                        return z2 * base * base + z1 * base + z0;
+                    }
+                    return `Product = ${karatsuba(x, y).toString()}\n`;
+                }
+            },
+            {
+                id: "exp12",
+                number: "Experiment 12",
+                shortBadge: "EXP 12",
+                title: "Closest Pair of Points",
+                paradigm: "Divide & Conquer",
+                recurrence: "T(n) = 2T(n/2) + O(n log n)",
+                timeComplexity: "O(n log² n)",
+                spaceComplexity: "O(n)",
+                filename: "exp12_closest_pair.c",
+                description: "Finds the minimum Euclidean distance between any two points in a 2D plane by partitioning along the median x-coordinate and checking the central strip.",
+                inputHint: "n, followed by n (x y) coordinates",
+                ioSpec: "Enter n (2 to 400) followed by n pairs of floating-point coordinates (x y). Outputs Closest distance formatted to 2 decimal places.",
+                sampleInput: "6\n2 3\n12 30\n40 50\n5 1\n12 10\n3 4",
+                code: `#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+typedef struct { double x, y; } Point;
+
+int cmpX(const void *a, const void *b) {
+    const Point *u = a, *v = b;
+    if (u->x < v->x) return -1;
+    if (u->x > v->x) return 1;
+    return (u->y > v->y) - (u->y < v->y);
+}
+
+int cmpY(const void *a, const void *b) {
+    const Point *u = a, *v = b;
+    if (u->y < v->y) return -1;
+    if (u->y > v->y) return 1;
+    return 0;
+}
+
+double dist(Point a, Point b) {
+    return hypot(a.x - b.x, a.y - b.y);
+}
+
+double closest(Point p[], int n) {
+    if (n <= 3) {
+        double best = 1e100;
+        for (int i = 0; i < n; i++)
+            for (int j = i + 1; j < n; j++)
+                if (dist(p[i], p[j]) < best) best = dist(p[i], p[j]);
+        return best;
+    }
+    int mid = n / 2;
+    double midX = p[mid].x;
+    double dl = closest(p, mid);
+    double dr = closest(p + mid, n - mid);
+    double best = dl < dr ? dl : dr;
+    Point strip[400];
+    int k = 0;
+    for (int i = 0; i < n; i++)
+        if (fabs(p[i].x - midX) < best) strip[k++] = p[i];
+    qsort(strip, (size_t)k, sizeof(Point), cmpY);
+    for (int i = 0; i < k; i++)
+        for (int j = i + 1; j < k && strip[j].y - strip[i].y < best; j++) {
+            double d = dist(strip[i], strip[j]);
+            if (d < best) best = d;
+        }
+    return best;
+}
+
+int main(void) {
+    int n;
+    Point p[400];
+    scanf("%d", &n);
+    if (n < 2 || n > 400) return 0;
+    for (int i = 0; i < n; i++) scanf("%lf%lf", &p[i].x, &p[i].y);
+    qsort(p, (size_t)n, sizeof(Point), cmpX);
+    printf("Closest distance = %.2f\\n", closest(p, n));
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 2 || n > 400) return "Invalid input: n must be between 2 and 400.";
+                    const pts = [];
+                    for (let i = 0; i < n; i++) {
+                        const x = parseFloat(tokens[idx++]);
+                        const y = parseFloat(tokens[idx++]);
+                        if (isNaN(x) || isNaN(y)) return "Error: Insufficient point coordinates.";
+                        pts.push({ x, y });
+                    }
+                    pts.sort((u, v) => (u.x !== v.x ? u.x - v.x : u.y - v.y));
+                    const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+                    function closest(arr) {
+                        const len = arr.length;
+                        if (len <= 3) {
+                            let best = Infinity;
+                            for (let i = 0; i < len; i++)
+                                for (let j = i + 1; j < len; j++)
+                                    best = Math.min(best, dist(arr[i], arr[j]));
+                            return best;
+                        }
+                        const mid = Math.floor(len / 2);
+                        const midX = arr[mid].x;
+                        const dl = closest(arr.slice(0, mid));
+                        const dr = closest(arr.slice(mid));
+                        let best = Math.min(dl, dr);
+                        const strip = arr.filter(pt => Math.abs(pt.x - midX) < best).sort((u, v) => u.y - v.y);
+                        for (let i = 0; i < strip.length; i++) {
+                            for (let j = i + 1; j < strip.length && strip[j].y - strip[i].y < best; j++) {
+                                best = Math.min(best, dist(strip[i], strip[j]));
+                            }
+                        }
+                        return best;
+                    }
+                    return `Closest distance = ${closest(pts).toFixed(2)}\n`;
+                }
+            },
+            {
+                id: "exp13",
+                number: "Experiment 13",
+                shortBadge: "EXP 13",
+                title: "Fractional Knapsack",
+                paradigm: "Greedy",
+                recurrence: "--",
+                timeComplexity: "O(n log n)",
+                spaceComplexity: "O(n)",
+                filename: "exp13_fractional_knapsack.c",
+                description: "Maximizes total value in a weight-constrained knapsack by greedily sorting items in descending order of profit-to-weight ratio.",
+                inputHint: "n, n profits, n weights, capacity",
+                ioSpec: "Enter n, followed by n profit values, n weight values, and finally the knapsack capacity. Outputs Maximum profit formatted to 2 decimal places.",
+                sampleInput: "3\n60 100 120\n10 20 30\n50",
+                code: `#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { double p, w, ratio; int id; } Item;
+
+int compare(const void *a, const void *b) {
+    const Item *x = a, *y = b;
+    if (x->ratio < y->ratio) return 1;
+    if (x->ratio > y->ratio) return -1;
+    return 0;
+}
+
+int main(void) {
+    int n;
+    double cap, total = 0.0;
+    Item a[200];
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        scanf("%lf", &a[i].p);
+        a[i].id = i + 1;
+    }
+    for (int i = 0; i < n; i++) {
+        scanf("%lf", &a[i].w);
+        a[i].ratio = a[i].p / a[i].w;
+    }
+    scanf("%lf", &cap);
+    qsort(a, (size_t)n, sizeof(Item), compare);
+
+    for (int i = 0; i < n && cap > 0; i++) {
+        double take = a[i].w < cap ? a[i].w : cap;
+        total += take * a[i].ratio;
+        cap -= take;
+    }
+    printf("Maximum profit = %.2f\\n", total);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 0 || n > 200) return "Invalid input: n must be between 0 and 200.";
+                    const items = [];
+                    for (let i = 0; i < n; i++) {
+                        items.push({ p: parseFloat(tokens[idx++]), w: 0, ratio: 0, id: i + 1 });
+                    }
+                    for (let i = 0; i < n; i++) {
+                        items[i].w = parseFloat(tokens[idx++]);
+                        items[i].ratio = items[i].p / items[i].w;
+                    }
+                    let cap = parseFloat(tokens[idx++]);
+                    if (items.some(it => isNaN(it.p) || isNaN(it.w)) || isNaN(cap)) {
+                        return "Error: Insufficient or invalid numeric inputs.";
+                    }
+                    items.sort((x, y) => y.ratio - x.ratio);
+                    let total = 0.0;
+                    for (let i = 0; i < n && cap > 0; i++) {
+                        const take = items[i].w < cap ? items[i].w : cap;
+                        total += take * items[i].ratio;
+                        cap -= take;
+                    }
+                    return `Maximum profit = ${total.toFixed(2)}\n`;
+                }
+            },
+            {
+                id: "exp15",
+                number: "Experiment 15",
+                shortBadge: "EXP 15",
+                title: "Activity Selection",
+                paradigm: "Greedy",
+                recurrence: "--",
+                timeComplexity: "O(n log n)",
+                spaceComplexity: "O(n)",
+                filename: "exp15_activity_selection.c",
+                description: "Selects the maximum cardinality set of mutually compatible activities by greedily choosing the activity with the earliest finish time.",
+                inputHint: "n, n start times, n finish times",
+                ioSpec: "Enter n, followed by n start times, and then n finish times. Outputs the 1-based selected activity IDs (A1, A2...) and total Count.",
+                sampleInput: "6\n1 3 0 5 8 5\n2 4 6 7 9 9",
+                code: `#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { int s, f, id; } Activity;
+
+int compare(const void *a, const void *b) {
+    const Activity *x = a, *y = b;
+    if (x->f != y->f) return (x->f > y->f) - (x->f < y->f);
+    return (x->id > y->id) - (x->id < y->id);
+}
+
+int main(void) {
+    int n, count = 0, last = -2147483647;
+    Activity a[200];
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &a[i].s);
+        a[i].id = i + 1;
+    }
+    for (int i = 0; i < n; i++) scanf("%d", &a[i].f);
+    qsort(a, (size_t)n, sizeof(Activity), compare);
+
+    printf("Selected activities =");
+    for (int i = 0; i < n; i++) {
+        if (a[i].s >= last) {
+            printf(" A%d", a[i].id);
+            last = a[i].f;
+            count++;
+        }
+    }
+    printf("\\nCount = %d\\n", count);
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 0 || n > 200) return "Invalid input: n must be between 0 and 200.";
+                    const acts = [];
+                    for (let i = 0; i < n; i++) {
+                        acts.push({ s: parseInt(tokens[idx++], 10), f: 0, id: i + 1 });
+                    }
+                    for (let i = 0; i < n; i++) {
+                        acts[i].f = parseInt(tokens[idx++], 10);
+                    }
+                    if (acts.some(a => isNaN(a.s) || isNaN(a.f))) {
+                        return "Error: Insufficient or non-integer start/finish times.";
+                    }
+                    acts.sort((x, y) => (x.f !== y.f ? x.f - y.f : x.id - y.id));
+                    let count = 0, last = -2147483647;
+                    const chosen = [];
+                    for (let i = 0; i < n; i++) {
+                        if (acts[i].s >= last) {
+                            chosen.push(`A${acts[i].id}`);
+                            last = acts[i].f;
+                            count++;
+                        }
+                    }
+                    return `Selected activities =${chosen.length ? ' ' + chosen.join(' ') : ''}\nCount = ${count}\n`;
+                }
+            },
+            {
+                id: "exptsp",
+                number: "Experiment TSP",
+                shortBadge: "EXP TSP",
+                title: "Travelling Salesperson using Bitmask DP",
+                paradigm: "Dynamic Programming",
+                recurrence: "T(S, i) = min_{j∉S} [d(i,j) + T(S∪{j}, j)]",
+                timeComplexity: "O(n² · 2ⁿ)",
+                spaceComplexity: "O(n · 2ⁿ)",
+                filename: "exp_tsp_bitmask_dp.c",
+                description: "Finds the shortest Hamiltonian tour starting and ending at city 0 using Held-Karp top-down bitmask dynamic programming.",
+                inputHint: "n (2..15), n×n cost matrix",
+                ioSpec: "Enter number of cities n (2 to 15), followed by the n×n adjacency cost matrix. Outputs Minimum tour cost.",
+                sampleInput: "4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0",
+                code: `#include <stdio.h>
+
+#define MAXN 15
+#define INF 1000000000
+
+int cost[MAXN][MAXN];
+int dp[1 << MAXN][MAXN];
+int n;
+
+int tsp(int mask, int pos) {
+    if (mask == (1 << n) - 1) return cost[pos][0];
+    if (dp[mask][pos] != -1) return dp[mask][pos];
+
+    int best = INF;
+    for (int next = 0; next < n; next++) {
+        if ((mask & (1 << next)) == 0) {
+            int value = cost[pos][next] + tsp(mask | (1 << next), next);
+            if (value < best) best = value;
+        }
+    }
+    dp[mask][pos] = best;
+    return best;
+}
+
+int main(void) {
+    scanf("%d", &n);
+    if (n < 2 || n > MAXN) return 0;
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++) scanf("%d", &cost[i][j]);
+
+    for (int mask = 0; mask < (1 << n); mask++)
+        for (int i = 0; i < n; i++) dp[mask][i] = -1;
+
+    printf("Minimum tour cost = %d\\n", tsp(1, 0));
+    return 0;
+}`,
+                simulate: (tokens) => {
+                    let idx = 0;
+                    const n = parseInt(tokens[idx++], 10);
+                    if (isNaN(n) || n < 2 || n > 15) return "Invalid input: n must be between 2 and 15.";
+                    const cost = Array.from({ length: n }, () => new Array(n));
+                    for (let i = 0; i < n; i++) {
+                        for (let j = 0; j < n; j++) {
+                            const val = parseInt(tokens[idx++], 10);
+                            if (isNaN(val)) return `Error: Expected ${n * n} matrix entries.`;
+                            cost[i][j] = val;
+                        }
+                    }
+                    const INF = 1000000000;
+                    const totalStates = 1 << n;
+                    const dp = Array.from({ length: totalStates }, () => new Int32Array(n).fill(-1));
+
+                    function tsp(mask, pos) {
+                        if (mask === totalStates - 1) return cost[pos][0];
+                        if (dp[mask][pos] !== -1) return dp[mask][pos];
+                        let best = INF;
+                        for (let next = 0; next < n; next++) {
+                            if ((mask & (1 << next)) === 0) {
+                                const value = cost[pos][next] + tsp(mask | (1 << next), next);
+                                if (value < best) best = value;
+                            }
+                        }
+                        dp[mask][pos] = best;
+                        return best;
+                    }
+                    return `Minimum tour cost = ${tsp(1, 0)}\n`;
+                }
+            }
+        ];
+
+        // State Variables
+        let activeFilter = "All";
+        let searchQuery = "";
+        let currentExpIndex = 0;
+
+        // Paradigm Color Mapping for Badges
+        const paradigmColors = {
+            "Searching": "bg-sky-500/10 text-sky-300 border-sky-500/25",
+            "Sorting": "bg-amber-500/10 text-amber-300 border-amber-500/25",
+            "Recursion": "bg-purple-500/10 text-purple-300 border-purple-500/25",
+            "Divide & Conquer": "bg-indigo-500/10 text-indigo-300 border-indigo-500/25",
+            "Greedy": "bg-emerald-500/10 text-emerald-300 border-emerald-500/25",
+            "Dynamic Programming": "bg-rose-500/10 text-rose-300 border-rose-500/25"
+        };
+
+        // DOM Elements
+        const gridView = document.getElementById("gridView");
+        const detailView = document.getElementById("detailView");
+        const experimentsGrid = document.getElementById("experimentsGrid");
+        const emptyState = document.getElementById("emptyState");
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+        // Escape HTML helper
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Clean Tokenizer-based C99 Syntax Highlighter
+        function highlightC(code) {
+            const keywords = new Set([
+                "if", "else", "for", "while", "do", "return", "break", "continue",
+                "switch", "case", "default", "sizeof", "typedef", "struct", "const"
+            ]);
+            const types = new Set([
+                "int", "long", "double", "float", "char", "void", "size_t"
+            ]);
+
+            const tokenRegex = /(\/\/.*$|\/\*[\s\S]*?\*\/)|(^#.*$)|("(?:\\.|[^"\\])*")|\b(\d+(?:\.\d+)?(?:e[+-]?\d+)?)\b|\b([a-zA-Z_]\w*)\b(?=\s*\()|\b([a-zA-Z_]\w*)\b/gm;
+
+            let result = "";
+            let lastIndex = 0;
+            let match;
+
+            while ((match = tokenRegex.exec(code)) !== null) {
+                result += escapeHtml(code.slice(lastIndex, match.index));
+                const [full, comment, preproc, str, num, fnCall, ident] = match;
+
+                if (comment) {
+                    result += `<span class="tok-cmt">${escapeHtml(comment)}</span>`;
+                } else if (preproc) {
+                    result += `<span class="tok-prep">${escapeHtml(preproc)}</span>`;
+                } else if (str) {
+                    result += `<span class="tok-str">${escapeHtml(str)}</span>`;
+                } else if (num) {
+                    result += `<span class="tok-num">${escapeHtml(num)}</span>`;
+                } else if (fnCall) {
+                    if (keywords.has(fnCall)) {
+                        result += `<span class="tok-kw">${escapeHtml(fnCall)}</span>`;
+                    } else {
+                        result += `<span class="tok-fn">${escapeHtml(fnCall)}</span>`;
+                    }
+                } else if (ident) {
+                    if (keywords.has(ident)) {
+                        result += `<span class="tok-kw">${escapeHtml(ident)}</span>`;
+                    } else if (types.has(ident)) {
+                        result += `<span class="tok-type">${escapeHtml(ident)}</span>`;
+                    } else {
+                        result += escapeHtml(ident);
+                    }
+                }
+                lastIndex = tokenRegex.lastIndex;
+            }
+            result += escapeHtml(code.slice(lastIndex));
+            return result;
+        }
+
+        // Render Grid Cards
+        function renderGrid() {
+            const query = searchQuery.trim().toLowerCase();
+            const filtered = experiments.filter((exp) => {
+                const matchesFilter = activeFilter === "All" || exp.paradigm === activeFilter;
+                const matchesQuery = !query ||
+                    exp.number.toLowerCase().includes(query) ||
+                    exp.shortBadge.toLowerCase().includes(query) ||
+                    exp.title.toLowerCase().includes(query) ||
+                    exp.paradigm.toLowerCase().includes(query) ||
+                    exp.recurrence.toLowerCase().includes(query);
+                return matchesFilter && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                experimentsGrid.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            experimentsGrid.classList.remove("hidden");
+            emptyState.classList.add("hidden");
+
+            experimentsGrid.innerHTML = filtered.map((exp) => {
+                const actualIndex = experiments.findIndex(e => e.id === exp.id);
+                const badgeStyle = paradigmColors[exp.paradigm] || "bg-slate-800 text-slate-300 border-slate-700";
+
+                return `
+                    <article 
+                        onclick="openExperiment(${actualIndex})"
+                        class="exp-card group cursor-pointer bg-slate-900/90 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/50 rounded-2xl p-5 flex flex-col justify-between"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3.5">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 group-hover:border-indigo-500/40 text-indigo-400 font-mono text-xs font-semibold transition">
+                                    ${exp.shortBadge}
+                                </span>
+                                <span class="font-mono text-[11px] text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded">
+                                    ${exp.timeComplexity}
+                                </span>
+                            </div>
+
+                            <h3 class="text-base font-bold text-slate-100 group-hover:text-indigo-300 transition leading-snug mb-2">
+                                ${exp.title}
+                            </h3>
+
+                            <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3.5">
+                                ${exp.description}
+                            </p>
+
+                            <div class="mb-4 px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800/80 flex items-center justify-between gap-2">
+                                <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold shrink-0">Recurrence</span>
+                                <span class="font-mono text-[11px] text-purple-300 truncate">${escapeHtml(exp.recurrence)}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-md border text-[11px] font-medium ${badgeStyle}">
+                                ${exp.paradigm}
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 group-hover:text-indigo-400 transition">
+                                Open
+                                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Switch to Experiment Detail View
+        function openExperiment(index) {
+            currentExpIndex = index;
+            const exp = experiments[index];
+
+            // Populate Metadata
+            document.getElementById("detailExpBadge").textContent = exp.number.toUpperCase();
+            const pBadge = document.getElementById("detailParadigmBadge");
+            pBadge.textContent = exp.paradigm;
+            pBadge.className = `px-2.5 py-1 rounded-md border text-xs font-medium ${paradigmColors[exp.paradigm]}`;
+
+            document.getElementById("detailTitle").textContent = exp.title;
+            document.getElementById("detailDescription").textContent = exp.description;
+            document.getElementById("detailRecurrence").textContent = exp.recurrence;
+            document.getElementById("detailTimeComplexity").textContent = exp.timeComplexity;
+            document.getElementById("detailSpaceComplexity").textContent = exp.spaceComplexity;
+            document.getElementById("detailFilename").textContent = exp.filename;
+
+            // Update Prev/Next controls
+            document.getElementById("expCounterBadge").textContent = `${index + 1} / ${experiments.length}`;
+            document.getElementById("prevExpBtn").disabled = index === 0;
+            document.getElementById("nextExpBtn").disabled = index === experiments.length - 1;
+
+            // Render Syntax-Highlighted Code with Line Numbers
+            const highlightedLines = highlightC(exp.code).split("\n");
+            document.getElementById("codeTableBody").innerHTML = highlightedLines.map((lineHtml, i) => `
+                <tr class="hover:bg-slate-800/35 transition-colors">
+                    <td class="select-none text-right pr-4 pl-4 py-0.5 text-slate-600 border-r border-slate-800/70 w-12 align-top">${i + 1}</td>
+                    <td class="pl-4 pr-6 py-0.5 text-slate-200 whitespace-pre">${lineHtml || " "}</td>
+                </tr>
+            `).join("");
+
+            // Populate Simulator & I/O Spec
+            document.getElementById("inputFormatHint").textContent = exp.inputHint;
+            document.getElementById("ioSpecText").textContent = exp.ioSpec;
+            document.getElementById("simStdin").value = exp.sampleInput;
+            document.getElementById("specSampleIn").textContent = exp.sampleInput;
+
+            // Execute sample input immediately to show expected output
+            const sampleTokens = exp.sampleInput.trim().split(/\s+/);
+            const expectedOut = exp.simulate(sampleTokens);
+            document.getElementById("specSampleOut").textContent = expectedOut.trim();
+            document.getElementById("simStdout").textContent = expectedOut;
+            document.getElementById("execStatusBadge").textContent = "Exit code: 0";
+            document.getElementById("execStatusBadge").className = "text-[11px] font-mono text-emerald-400";
+
+            // Reset Copy Button state
+            document.getElementById("copyBtnText").textContent = "Copy Code";
+
+            // Toggle Views
+            gridView.classList.add("hidden");
+            detailView.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Return to Grid View
+        function showGridView() {
+            detailView.classList.add("hidden");
+            gridView.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Step Previous / Next Experiment
+        function navigateExperiment(delta) {
+            const target = currentExpIndex + delta;
+            if (target >= 0 && target < experiments.length) {
+                openExperiment(target);
+            }
+        }
+
+        // Run Interactive Simulation
+        function runSimulation() {
+            const exp = experiments[currentExpIndex];
+            const rawInput = document.getElementById("simStdin").value.trim();
+            const stdoutEl = document.getElementById("simStdout");
+            const statusEl = document.getElementById("execStatusBadge");
+
+            if (!rawInput) {
+                stdoutEl.textContent = "Error: Standard input is empty. Please provide test values.";
+                stdoutEl.className = "w-full min-h-[104px] bg-[#070b14] border border-rose-500/40 rounded-xl p-3.5 font-mono text-xs text-rose-400 whitespace-pre-wrap overflow-x-auto leading-relaxed";
+                statusEl.textContent = "Input Error";
+                statusEl.className = "text-[11px] font-mono text-rose-400";
+                return;
+            }
+
+            try {
+                const tokens = rawInput.split(/\s+/);
+                const output = exp.simulate(tokens);
+                const isError = output.startsWith("Error:") || output.startsWith("Invalid input:");
+
+                stdoutEl.textContent = output;
+                stdoutEl.className = isError
+                    ? "w-full min-h-[104px] bg-[#070b14] border border-amber-500/40 rounded-xl p-3.5 font-mono text-xs text-amber-300 whitespace-pre-wrap overflow-x-auto leading-relaxed"
+                    : "w-full min-h-[104px] bg-[#070b14] border border-slate-800 rounded-xl p-3.5 font-mono text-xs text-emerald-300 whitespace-pre-wrap overflow-x-auto leading-relaxed";
+
+                statusEl.textContent = isError ? "Warning" : "Executed (0ms)";
+                statusEl.className = isError ? "text-[11px] font-mono text-amber-400" : "text-[11px] font-mono text-emerald-400";
+            } catch (err) {
+                stdoutEl.textContent = "Runtime Simulation Error: " + err.message;
+                statusEl.textContent = "Error";
+                statusEl.className = "text-[11px] font-mono text-rose-400";
+            }
+        }
+
+        // Reset Sample Input
+        function resetSampleInput() {
+            const exp = experiments[currentExpIndex];
+            document.getElementById("simStdin").value = exp.sampleInput;
+            runSimulation();
+        }
+
+        // Copy Code using execCommand fallback for iframe compatibility
+        function copyCode() {
+            const exp = experiments[currentExpIndex];
+            const textarea = document.createElement("textarea");
+            textarea.value = exp.code;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                const btnText = document.getElementById("copyBtnText");
+                btnText.textContent = "Copied!";
+                setTimeout(() => {
+                    btnText.textContent = "Copy Code";
+                }, 2000);
+            } catch (e) {
+                console.error("Copy failed", e);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Download .c File
+        function downloadCode() {
+            const exp = experiments[currentExpIndex];
+            const blob = new Blob([exp.code + "\n"], { type: "text/x-csrc;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = exp.filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Search & Filter Event Listeners
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", !searchQuery);
+            renderGrid();
+        });
+
+        function clearSearch() {
+            searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            setActiveFilter("All");
+        }
+
+        function setActiveFilter(filterName) {
+            activeFilter = filterName;
+            document.querySelectorAll(".filter-pill").forEach((btn) => {
+                const isSelected = btn.dataset.filter === filterName;
+                if (isSelected) {
+                    btn.className = "filter-pill active px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white border border-indigo-500 transition";
+                } else {
+                    btn.className = "filter-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-slate-600 transition";
+                }
+            });
+            renderGrid();
+        }
+
+        document.getElementById("paradigmFilters").addEventListener("click", (e) => {
+            const btn = e.target.closest(".filter-pill");
+            if (btn) {
+                setActiveFilter(btn.dataset.filter);
+            }
+        });
+
+        // Keyboard Shortcuts (Escape returns to Grid, Left/Right arrows navigate experiments)
+        document.addEventListener("keydown", (e) => {
+            if (detailView.classList.contains("hidden")) return;
+            if (document.activeElement.tagName === "TEXTAREA" || document.activeElement.tagName === "INPUT") return;
+
+            if (e.key === "Escape") {
+                showGridView();
+            } else if (e.key === "ArrowLeft") {
+                navigateExperiment(-1);
+            } else if (e.key === "ArrowRight") {
+                navigateExperiment(1);
+            }
+        });
+
+        // Initial Render
+        renderGrid();
+    </script>
+</body>
+</html>
